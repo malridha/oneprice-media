@@ -110,8 +110,15 @@ def list_comments(media_id, limit=50):
 
 def media_insights(media_id):
     # Reels metrics; some fields are unavailable on older media types
-    try:
-        d = get(f"{media_id}/insights", metric="plays,reach,saved,shares,likes,comments,total_interactions,ig_reels_avg_watch_time")
-    except GraphError as e:
-        return {"error": str(e)}
-    return {x["name"]: (x.get("values", [{}])[0].get("value") if x.get("values") else x.get("total_value", {}).get("value")) for x in d.get("data", [])}
+    # 'plays' was retired by Meta in 2025; 'views' is the replacement. Fall back metric-by-metric so one bad name doesn't zero the row.
+    out = {}
+    for metric in ("views", "reach", "saved", "shares", "likes", "comments", "total_interactions", "ig_reels_avg_watch_time"):
+        try:
+            d = get(f"{media_id}/insights", metric=metric)
+        except GraphError as e:
+            out.setdefault("error", str(e))
+            continue
+        for x in d.get("data", []):
+            out[x["name"]] = x.get("values", [{}])[0].get("value") if x.get("values") else x.get("total_value", {}).get("value")
+    out["plays"] = out.get("views")
+    return out
