@@ -18,6 +18,7 @@ def main():
         if m.get("media_type") not in ("VIDEO", "REELS"):
             continue
         ins = g.media_insights(m["id"])
+        if ins.get("error"): print("insights error", m["id"], ins["error"][:300])
         e = manifest.get(m["id"], {})
         plays = ins.get("plays") or 0
         saves, shares = ins.get("saved") or 0, ins.get("shares") or 0
