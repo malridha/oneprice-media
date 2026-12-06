@@ -1,4 +1,4 @@
-# One Price — reel leaderboard (2026-12-05)
+# One Price — reel leaderboard (2026-12-06)
 
 | rank | reel | theme | traditions | plays | saves | shares | saves+shares/1k | avg watch |
 |---|---|---|---|---|---|---|---|---|
